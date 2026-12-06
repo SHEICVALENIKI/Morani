@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Morani handmade jewelry inspired by nature, symbolism and individuality.">
+
+    <title>Morani | Handmade Jewelry</title>
+
+    <link rel="icon" href="/images/logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+
+    <header class="header">
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="/" class="brand">MORANI</a>
+
+            <div class="nav-links">
+                <a href="#collection" id="shopLink">Shop</a>
+                <a href="#about" id="aboutLink">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" id="languageButton">GE</button>
+                <button type="button" id="adminButton" hidden>Admin Panel</button>
+                <button type="button" id="accountButton">Account</button>
+                <button type="button" id="cartButton">Bag (0)</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+
+    <main>
+        <section class="hero">
+            <img src="/images/logo.jpg"
+                 alt="Morani Handmade Jewelry"
+                 class="hero-logo">
+
+            <p id="heroSubtitle">Handmade Jewelry</p>
+
+            <a href="#collection" class="shop-button" id="shopButton">
+                Explore Collection
+            </a>
+        </section>
+
+        <section class="collection" id="collection">
+            <h2 id="collectionTitle">The Collection</h2>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="about" id="about">
+            <h2 id="aboutTitle">About Morani</h2>
+
+            <p id="aboutText">
+                Handmade jewelry inspired by nature,
+                symbolism and individuality.
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        <h2>MORANI</h2>
+
+        <a href="https://www.instagram.com/____morani/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Instagram
+        </a>
+
+        <p>&copy; 2026 Morani</p>
+    </footer>
+
+    <!-- Product Modal -->
+
+    <dialog id="productModal"
+            class="product-modal"
+            aria-labelledby="modalName">
+
+        <button type="button"
+                id="closeModal"
+                class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <div class="modal-content">
+            <div class="modal-images">
+                <img id="modalImage" alt="Product">
+                <img id="modalSecondImage" alt="Second product photo" hidden>
+            </div>
+
+            <div class="modal-details">
+                <h2 id="modalName"></h2>
+                <p id="modalPrice"></p>
+                <p id="modalDescription"></p>
+
+                <button type="button" id="addToBag" class="add-to-bag">
+                    Add to Bag
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Shopping Bag Modal -->
+
+    <dialog id="bagModal"
+            class="bag-modal"
+            aria-labelledby="bagTitle">
+
+        <button type="button"
+                id="closeBag"
+                class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <h2 id="bagTitle">Shopping Bag</h2>
+
+        <div id="bagItems"></div>
+
+        <div class="bag-summary">
+            <p>
+                <span id="totalLabel">Total:</span>
+                <span id="bagTotal">0 ₾</span>
+            </p>
+
+            <button type="button" id="checkoutButton" class="add-to-bag">
+                Checkout
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Account Modal -->
+
+    <dialog id="accountModal"
+            class="account-modal"
+            aria-labelledby="accountTitle">
+
+        <button type="button"
+                id="closeAccount"
+                class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <h2 id="accountTitle">My Account</h2>
+
+        <div id="authSection">
+            <div class="auth-tabs">
+                <button type="button" id="loginTab" class="active">
+                    Login
+                </button>
+
+                <button type="button" id="registerTab">
+                    Register
+                </button>
+            </div>
+
+            <form id="authForm">
+                <label id="emailLabel" for="authEmail">Email</label>
+
+                <input type="email"
+                       id="authEmail"
+                       autocomplete="email"
+                       required>
+
+                <label id="passwordLabel" for="authPassword">Password</label>
+
+                <input type="password"
+                       id="authPassword"
+                       autocomplete="current-password"
+                       required>
+
+                <div id="rememberSection" class="remember-section">
+                    <input type="checkbox" id="rememberMe">
+
+                    <label id="rememberLabel" for="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+
+                <p id="authMessage" aria-live="polite"></p>
+
+                <button type="submit" id="authSubmit" class="add-to-bag">
+                    Login
+                </button>
+            </form>
+        </div>
+
+        <div id="profileSection" hidden>
+            <p id="welcomeText">Welcome to Morani</p>
+            <p id="profileEmail"></p>
+
+            <button type="button" id="myOrdersButton" class="add-to-bag">
+                My Orders
+            </button>
+
+            <button type="button" id="logoutButton" class="add-to-bag">
+                Logout
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Checkout Modal -->
+
+    <dialog id="checkoutModal"
+            class="account-modal"
+            aria-labelledby="checkoutTitle">
+
+        <button type="button"
+                id="closeCheckout"
+                class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <h2 id="checkoutTitle">Checkout</h2>
+
+        <form id="checkoutForm">
+            <label id="fullNameLabel" for="fullName">Full Name</label>
+
+            <input type="text"
+                   id="fullName"
+                   minlength="2"
+                   maxlength="100"
+                   pattern="[\p{L}\p{M}]+(?:[ '\-’][\p{L}\p{M}]+)*"
+                   autocomplete="name"
+                   title="Enter a valid full name"
+                   required>
+
+            <label id="phoneLabel" for="phone">Phone Number</label>
+
+            <input type="tel"
+                   id="phone"
+                   pattern="\+?[0-9]{7,15}"
+                   minlength="7"
+                   maxlength="16"
+                   autocomplete="tel"
+                   placeholder="+995555123456"
+                   title="Enter a valid phone number with 7 to 15 digits"
+                   required>
+
+            <label id="cityLabel" for="city">City</label>
+
+            <input type="text"
+                   id="city"
+                   minlength="2"
+                   maxlength="100"
+                   pattern="[\p{L}\p{M}]+(?:[ '\-’][\p{L}\p{M}]+)*"
+                   autocomplete="address-level2"
+                   title="Enter a valid city name"
+                   required>
+
+            <label id="addressLabel" for="address">
+                Delivery Address
+            </label>
+
+            <textarea id="address"
+                      minlength="5"
+                      maxlength="300"
+                      autocomplete="street-address"
+                      required></textarea>
+
+            <div class="payment-info">
+                <h3 id="paymentTitle">Payment Method</h3>
+                <p id="paymentText">
+                    Demo payment — no money will be charged.
+                </p>
+            </div>
+
+            <div class="checkout-total">
+                <span id="checkoutTotalLabel">Total:</span>
+                <span id="checkoutTotal">0 ₾</span>
+            </div>
+
+            <p id="checkoutMessage" aria-live="polite"></p>
+
+            <button type="submit" id="placeOrderButton" class="add-to-bag">
+                Place Order
+            </button>
+        </form>
+    </dialog>
+
+    <!-- Order Confirmation Modal -->
+
+    <dialog id="confirmationModal"
+            class="account-modal"
+            aria-labelledby="confirmationTitle">
+
+        <button type="button"
+                id="closeConfirmation"
+                class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <div class="order-confirmation">
+            <div class="confirmation-symbol" aria-hidden="true">✓</div>
+
+            <h2 id="confirmationTitle">Thank you for your order!</h2>
+
+            <p id="confirmationNumber"></p>
+            <p id="confirmationTotal"></p>
+
+            <button type="button" id="continueShopping" class="add-to-bag">
+                Continue Shopping
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Order History Modal -->
+
+    <dialog id="ordersModal"
+            class="orders-modal"
+            aria-labelledby="ordersTitle">
+
+        <button type="button"
+                id="closeOrders"
+                class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <h2 id="ordersTitle">My Orders</h2>
+
+        <div id="ordersList"></div>
+
+        <button type="button" id="backToAccount" class="add-to-bag">
+            Back to Account
+        </button>
+    </dialog>
+
+</body>
+</html>

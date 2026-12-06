@@ -1,0 +1,43 @@
+
+@Morani.API_HostAddress = https://localhost:7186
+
+POST {{Morani.API_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+    "name": "Golden Necklace",
+    "description": "Elegant gold-plated necklace",
+    "price": 129.99,
+    "category": "Necklaces",
+    "stock": 10,
+    "imageUrl": ""
+}
+
+###
+
+GET {{Morani.API_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+
+PUT {{Morani.API_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+    "name": "Golden Necklace",
+    "description": "Elegant gold-plated necklace",
+    "price": 149.99,
+    "category": "Necklaces",
+    "stock": 15,
+    "imageUrl": ""
+}
+
+###
+
+
+DELETE {{Morani.API_HostAddress}}/api/products/1
+
+###
+
+

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Morani.API/Morani.API.csproj" />
+  <Project Path="Morani.Tests/Morani.Tests.csproj" />
+</Solution>

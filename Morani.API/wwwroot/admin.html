@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Morani | Admin Panel</title>
+
+    <link rel="icon" href="/images/logo.jpg">
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="admin.js" defer></script>
+</head>
+
+<body hidden>
+
+    <aside class="admin-sidebar">
+
+        <h1>MORANI</h1>
+
+        <p class="admin-subtitle">Administration</p>
+
+        <nav class="admin-navigation">
+
+            <button id="dashboardTab" class="active">
+                Dashboard
+            </button>
+
+            <button id="productsTab">
+                Products
+            </button>
+
+            <button id="ordersTab">
+                Orders
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/">Back to Store</a>
+
+            <button id="adminLogout">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header">
+
+            <h2 id="pageTitle">Dashboard</h2>
+
+            <span id="adminEmail"></span>
+
+        </header>
+
+        <section id="dashboardSection">
+
+            <div class="dashboard-cards">
+
+                <article class="dashboard-card">
+                    <h3>Total Products</h3>
+                    <p id="totalProducts">—</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Total Orders</h3>
+                    <p id="totalOrders">—</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Pending Orders</h3>
+                    <p id="pendingOrders">—</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Delivered Orders</h3>
+                    <p id="deliveredOrders">—</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="productsSection" hidden>
+
+            <div class="section-header">
+
+                <h2>Manage Products</h2>
+
+                <button id="addProductButton">
+                    + Add Product
+                </button>
+
+            </div>
+
+            <div id="adminProductsList"></div>
+
+        </section>
+
+        <section id="ordersSection" hidden>
+
+            <div class="section-header">
+                <h2>Manage Orders</h2>
+            </div>
+
+            <div id="adminOrdersList"></div>
+
+        </section>
+
+    </main>
+    <dialog id="productFormModal" class="admin-modal">
+
+        <button id="closeProductForm" class="close-modal">
+            ×
+        </button>
+
+        <h2 id="productFormTitle">Add Product</h2>
+
+        <form id="productForm">
+
+            <label for="productName">Product Name</label>
+
+            <input type="text" id="productName"
+                   minlength="2" maxlength="100" required>
+
+            <label for="productPrice">Price (GEL)</label>
+
+            <input type="number" id="productPrice"
+                   min="0.01" max="100000"
+                   step="0.01" required>
+
+            <label for="productCategory">Category</label>
+
+            <select id="productCategory" required>
+                <option value="">Select category</option>
+                <option value="Earrings">Earrings</option>
+                <option value="Necklaces">Necklaces</option>
+                <option value="Chokers">Chokers</option>
+            </select>
+
+            <label for="productDescription">
+                English Description
+            </label>
+
+            <textarea id="productDescription"
+                      minlength="2" maxlength="2000"
+                      required></textarea>
+
+            <label for="productDescriptionGeorgian">
+                Georgian Description
+            </label>
+
+            <textarea id="productDescriptionGeorgian"
+                      minlength="2" maxlength="2000"
+                      required></textarea>
+
+            <label for="mainImageFile">Main Image</label>
+
+            <div class="image-upload-box">
+
+                <img id="mainImagePreview"
+                     class="image-preview"
+                     alt="Main image preview"
+                     hidden>
+
+                <input type="file"
+                       id="mainImageFile"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <p class="image-upload-hint">
+                    JPG, JPEG, PNG, WEBP — Max 10 MB
+                </p>
+
+                <p id="mainImageMessage"
+                   class="upload-message"
+                   aria-live="polite"></p>
+
+                <input type="hidden" id="productImageUrl">
+
+            </div>
+
+            <label for="secondImageFile">
+                Second Image (Optional)
+            </label>
+
+            <div class="image-upload-box">
+
+                <img id="secondImagePreview"
+                     class="image-preview"
+                     alt="Second image preview"
+                     hidden>
+
+                <input type="file"
+                       id="secondImageFile"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <p class="image-upload-hint">
+                    JPG, JPEG, PNG, WEBP — Max 10 MB
+                </p>
+
+                <p id="secondImageMessage"
+                   class="upload-message"
+                   aria-live="polite"></p>
+
+                <button type="button"
+                        id="removeSecondImage"
+                        hidden>
+                    Remove Image
+                </button>
+
+                <input type="hidden" id="productSecondImageUrl">
+
+            </div>
+
+            <label for="productDisplayOrder">
+                Display Order
+            </label>
+
+            <input type="number" id="productDisplayOrder"
+                   min="1" max="100000"
+                   step="1" required>
+
+            <p id="productFormMessage" aria-live="polite"></p>
+
+            <button type="submit" id="saveProductButton">
+                Save Product
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>
